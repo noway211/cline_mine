@@ -4,6 +4,7 @@ import {
 	DEFAULT_API_PROVIDER,
 	LiteLLMModelInfo,
 	ModelInfo,
+	ddoneapiDefaultHeaders,
 	type OcaModelInfo,
 	OpenAiCompatibleModelInfo,
 } from "@shared/api"
@@ -101,7 +102,7 @@ const API_HANDLER_SETTINGS_FIELDS = {
 	liteLlmBaseUrl: { default: undefined as string | undefined },
 	liteLlmUsePromptCache: { default: undefined as boolean | undefined },
 	openAiHeaders: { default: {} as Record<string, string> },
-		ddoneapiHeaders: { default: {} as Record<string, string> },
+	ddoneapiHeaders: { default: ddoneapiDefaultHeaders },
 	anthropicBaseUrl: { default: undefined as string | undefined },
 	openRouterProviderSorting: { default: undefined as string | undefined },
 	awsRegion: { default: undefined as string | undefined },

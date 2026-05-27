@@ -5210,6 +5210,16 @@ export const nousResearchModels = {
 
 // DDONEAPI
 // Anthropic-compatible API
+export const ddoneapiDefaultHeaders: Record<string, string> = {
+	agentId: "ducc:app:dodo",
+	username: "",
+	source: "dodo",
+	repo: "",
+	commitId: "",
+	branch: "",
+	os: "linux",
+}
+
 export const ddoneapiDefaultModelId = "gpt-5.5"
 export const ddoneapiDefaultModelInfo: ModelInfo = {
 	maxTokens: 8192,

@@ -1,4 +1,4 @@
-import { ddoneapiDefaultModelInfo } from "@shared/api"
+import { ddoneapiDefaultHeaders, ddoneapiDefaultModelInfo } from "@shared/api"
 import { Mode } from "@shared/storage/types"
 import { useExtensionState } from "@/context/ExtensionStateContext"
 import { ApiKeyField } from "../common/ApiKeyField"
@@ -21,6 +21,10 @@ export const DDOneAPIProvider = ({ showModelOptions, isPopup, currentMode }: DDO
 
 	const { ddoneapiModelId } = getModeSpecificFields(apiConfiguration, currentMode)
 	const { selectedModelId, selectedModelInfo } = normalizeApiConfiguration(apiConfiguration, currentMode)
+	const ddoneapiHeaders =
+		apiConfiguration?.ddoneapiHeaders && Object.keys(apiConfiguration.ddoneapiHeaders).length > 0
+			? apiConfiguration.ddoneapiHeaders
+			: ddoneapiDefaultHeaders
 
 	return (
 		<div>
@@ -45,10 +49,7 @@ export const DDOneAPIProvider = ({ showModelOptions, isPopup, currentMode }: DDO
 				<span style={{ fontWeight: 500 }}>Model ID</span>
 			</DebouncedTextField>
 
-			<CustomHeadersField
-				headers={apiConfiguration?.ddoneapiHeaders}
-				onChange={(headers) => handleFieldChange("ddoneapiHeaders", headers)}
-			/>
+			<CustomHeadersField headers={ddoneapiHeaders} onChange={(headers) => handleFieldChange("ddoneapiHeaders", headers)} />
 
 			{showModelOptions && (
 				<ModelInfoView
