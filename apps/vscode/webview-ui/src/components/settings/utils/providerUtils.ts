@@ -15,6 +15,8 @@ import {
 	claudeCodeModels,
 	deepSeekDefaultModelId,
 	deepSeekModels,
+	ddoneapiDefaultModelId,
+	ddoneapiDefaultModelInfo,
 	doubaoDefaultModelId,
 	doubaoModels,
 	fireworksDefaultModelId,
@@ -158,6 +160,7 @@ export function getModelsForProvider(
 		case "dify":
 		case "vercel-ai-gateway":
 		case "oca":
+		case "ddoneapi":
 		case "aihubmix":
 		case "together":
 		default:
@@ -479,7 +482,18 @@ export function normalizeApiConfiguration(
 				selectedModelId: ocaModelId || "",
 				selectedModelInfo: ocaModelInfo || liteLlmModelInfoSaneDefaults,
 			}
-		case "aihubmix":
+		case "ddoneapi": {
+				const ddoneapiModelId =
+					currentMode === "plan" ? apiConfiguration?.planModeDdoneapiModelId : apiConfiguration?.actModeDdoneapiModelId
+				const ddoneapiModelInfo =
+					currentMode === "plan" ? apiConfiguration?.planModeDdoneapiModelInfo : apiConfiguration?.actModeDdoneapiModelInfo
+				return {
+					selectedProvider: provider,
+					selectedModelId: ddoneapiModelId || ddoneapiDefaultModelId,
+					selectedModelInfo: ddoneapiModelInfo || ddoneapiDefaultModelInfo,
+				}
+			}
+			case "aihubmix":
 			const aihubmixModelId =
 				currentMode === "plan" ? apiConfiguration?.planModeAihubmixModelId : apiConfiguration?.actModeAihubmixModelId
 			const aihubmixModelInfo =
@@ -538,6 +552,7 @@ export function getModeSpecificFields(apiConfiguration: ApiConfiguration | undef
 			huaweiCloudMaasModelId: undefined,
 			hicapModelId: undefined,
 			aihubmixModelId: undefined,
+			ddoneapiModelId: undefined,
 			nousResearchModelId: undefined,
 			vercelAiGatewayModelId: undefined,
 
@@ -552,6 +567,7 @@ export function getModeSpecificFields(apiConfiguration: ApiConfiguration | undef
 			huggingFaceModelInfo: undefined,
 			vsCodeLmModelSelector: undefined,
 			aihubmixModelInfo: undefined,
+				ddoneapiModelInfo: undefined,
 
 			// AWS Bedrock fields
 			awsBedrockCustomSelected: undefined,
@@ -602,6 +618,7 @@ export function getModeSpecificFields(apiConfiguration: ApiConfiguration | undef
 		ocaModelId: mode === "plan" ? apiConfiguration.planModeOcaModelId : apiConfiguration.actModeOcaModelId,
 		hicapModelId: mode === "plan" ? apiConfiguration.planModeHicapModelId : apiConfiguration.actModeHicapModelId,
 		aihubmixModelId: mode === "plan" ? apiConfiguration.planModeAihubmixModelId : apiConfiguration.actModeAihubmixModelId,
+		ddoneapiModelId: mode === "plan" ? apiConfiguration.planModeDdoneapiModelId : apiConfiguration.actModeDdoneapiModelId,
 		nousResearchModelId:
 			mode === "plan" ? apiConfiguration.planModeNousResearchModelId : apiConfiguration.actModeNousResearchModelId,
 		vercelAiGatewayModelId:
@@ -623,6 +640,8 @@ export function getModeSpecificFields(apiConfiguration: ApiConfiguration | undef
 		hicapModelInfo: mode === "plan" ? apiConfiguration.planModeHicapModelInfo : apiConfiguration.actModeHicapModelInfo,
 		aihubmixModelInfo:
 			mode === "plan" ? apiConfiguration.planModeAihubmixModelInfo : apiConfiguration.actModeAihubmixModelInfo,
+		ddoneapiModelInfo:
+			mode === "plan" ? apiConfiguration.planModeDdoneapiModelInfo : apiConfiguration.actModeDdoneapiModelInfo,
 		vercelAiGatewayModelInfo:
 			mode === "plan"
 				? apiConfiguration.planModeVercelAiGatewayModelInfo
@@ -812,6 +831,12 @@ export async function syncModeConfigurations(
 			updates.actModeNousResearchModelId = sourceFields.nousResearchModelId
 			break
 
+		case "ddoneapi":
+			updates.planModeDdoneapiModelId = sourceFields.ddoneapiModelId
+			updates.actModeDdoneapiModelId = sourceFields.ddoneapiModelId
+			updates.planModeDdoneapiModelInfo = sourceFields.ddoneapiModelInfo
+			updates.actModeDdoneapiModelInfo = sourceFields.ddoneapiModelInfo
+			break
 		case "aihubmix":
 			updates.planModeAihubmixModelId = sourceFields.aihubmixModelId
 			updates.planModeAihubmixModelInfo = sourceFields.aihubmixModelInfo

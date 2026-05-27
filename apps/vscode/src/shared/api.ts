@@ -44,6 +44,7 @@ export type ApiProvider =
 	| "hicap"
 	| "nousResearch"
 	| "wandb"
+	| "ddoneapi"
 
 export const DEFAULT_API_PROVIDER = "openrouter" as ApiProvider
 
@@ -5206,3 +5207,16 @@ export const nousResearchModels = {
 			"This incarnation of Hermes 4 balances scale and size. It handles complex reasoning tasks, while staying fast and cost effective. A versatile choice for many use cases.",
 	},
 } as const satisfies Record<string, ModelInfo>
+
+// DDONEAPI
+// Anthropic-compatible API
+export const ddoneapiDefaultModelId = "gpt-5.5"
+export const ddoneapiDefaultModelInfo: ModelInfo = {
+	maxTokens: 8192,
+	contextWindow: 200_000,
+	supportsImages: false,
+	supportsPromptCache: false,
+	inputPrice: 3.0,
+	outputPrice: 15.0,
+	description: "Default DDONEAPI model. Anthropic-compatible API.",
+}

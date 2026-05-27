@@ -1,7 +1,7 @@
 import * as fs from "fs/promises"
-import * as os from "os"
 import * as path from "path"
 import { Environment, type EnvironmentConfig } from "./shared/config-types"
+import { getClineHomePath } from "./shared/paths"
 import { Logger } from "./shared/services/Logger"
 
 export { Environment, type EnvironmentConfig }
@@ -128,7 +128,7 @@ class ClineEndpoint {
 	 * Located at ~/.cline/endpoints.json
 	 */
 	private static getEndpointsFilePath(): string {
-		return path.join(os.homedir(), ".cline", "endpoints.json")
+		return path.join(getClineHomePath(), "endpoints.json")
 	}
 
 	/**

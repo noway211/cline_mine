@@ -100,6 +100,11 @@ export function validateApiConfiguration(currentMode: Mode, apiConfiguration?: A
 					return "You must provide a valid API key or choose a different provider."
 				}
 				break
+			case "ddoneapi":
+				if (!apiConfiguration.ddoneapiApiKey) {
+					return "You must provide a valid API key or choose a different provider."
+				}
+				break
 			case "ollama":
 				if (!ollamaModelId) {
 					return "You must provide a valid model ID."

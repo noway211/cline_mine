@@ -453,9 +453,9 @@ describe("State Keys Type Safety", () => {
 		})
 
 		it("should handle keys with special characters", () => {
-			// The cline:clineAccountId key has a colon
-			expect(SecretKeys).to.include("cline:clineAccountId")
-			expect(isSecretKey("cline:clineAccountId")).to.be.true
+			// The clineMine:clineAccountId key has a colon
+			expect(SecretKeys).to.include("clineMine:clineAccountId")
+			expect(isSecretKey("clineMine:clineAccountId")).to.be.true
 		})
 
 		it("should not have keys that could cause prototype pollution", () => {

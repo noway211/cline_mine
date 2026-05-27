@@ -9,6 +9,7 @@ import { telemetryService } from "@/services/telemetry"
 import { CLINE_API_ENDPOINT } from "@/shared/cline/api"
 import { fetch, getAxiosSettings } from "@/shared/net"
 import { Logger } from "@/shared/services/Logger"
+import { CLINE_MINE_ACCOUNT_ID_SECRET_KEY } from "@/shared/storage/state-keys"
 import { type ClineAccountUserInfo, type ClineAuthInfo } from "../AuthService"
 import { parseJwtPayload } from "../oca/utils/utils"
 
@@ -125,7 +126,7 @@ export class ClineAuthProvider {
 			},
 		})
 
-		controller.stateManager.setSecret("cline:clineAccountId", undefined)
+		controller.stateManager.setSecret(CLINE_MINE_ACCOUNT_ID_SECRET_KEY, undefined)
 		this.refreshRetryCount = 0
 		this.lastRefreshAttempt = 0
 		return null
@@ -164,7 +165,7 @@ export class ClineAuthProvider {
 	async retrieveClineAuthInfo(controller: Controller): Promise<ClineAuthInfo | null> {
 		try {
 			// Get the stored auth data from secure storage
-			const storedAuthDataString = controller.stateManager.getSecretKey("cline:clineAccountId")
+			const storedAuthDataString = controller.stateManager.getSecretKey(CLINE_MINE_ACCOUNT_ID_SECRET_KEY)
 
 			if (!storedAuthDataString) {
 				Logger.debug("No stored authentication data found")
@@ -227,7 +228,7 @@ export class ClineAuthProvider {
 					const newAuthInfoString = JSON.stringify(authInfo)
 					if (newAuthInfoString !== storedAuthDataString) {
 						controller.stateManager.setSecret("clineAccountId", undefined) // cleanup old key
-						controller.stateManager.setSecret("cline:clineAccountId", newAuthInfoString)
+						controller.stateManager.setSecret(CLINE_MINE_ACCOUNT_ID_SECRET_KEY, newAuthInfoString)
 					}
 					// Reset retry count on success
 					this.refreshRetryCount = 0
@@ -429,7 +430,7 @@ export class ClineAuthProvider {
 				startedAt: Date.now(),
 			}
 
-			controller.stateManager.setSecret("cline:clineAccountId", JSON.stringify(clineAuthInfo))
+			controller.stateManager.setSecret(CLINE_MINE_ACCOUNT_ID_SECRET_KEY, JSON.stringify(clineAuthInfo))
 
 			return clineAuthInfo
 		} catch (error) {

@@ -12,6 +12,7 @@ import { CerebrasHandler } from "./providers/cerebras"
 import { ClaudeCodeHandler } from "./providers/claude-code"
 import { ClineHandler } from "./providers/cline"
 import { DeepSeekHandler } from "./providers/deepseek"
+import { DdoneapiHandler } from "./providers/ddoneapi"
 import { DifyHandler } from "./providers/dify"
 import { DoubaoHandler } from "./providers/doubao"
 import { FireworksHandler } from "./providers/fireworks"
@@ -431,9 +432,9 @@ function createHandlerForProvider(
 				apiKey: options.aihubmixApiKey,
 				baseURL: options.aihubmixBaseUrl,
 				appCode: options.aihubmixAppCode,
-				modelId: mode === "plan" ? (options as any).planModeAihubmixModelId : (options as any).actModeAihubmixModelId,
+				modelId: mode === "plan" ? options.planModeAihubmixModelId : options.actModeAihubmixModelId,
 				modelInfo:
-					mode === "plan" ? (options as any).planModeAihubmixModelInfo : (options as any).actModeAihubmixModelInfo,
+					mode === "plan" ? options.planModeAihubmixModelInfo : options.actModeAihubmixModelInfo,
 			})
 		case "minimax":
 			return new MinimaxHandler({
@@ -462,6 +463,15 @@ function createHandlerForProvider(
 				wandbApiKey: options.wandbApiKey,
 				apiModelId: mode === "plan" ? options.planModeApiModelId : options.actModeApiModelId,
 			})
+			case "ddoneapi":
+				return new DdoneapiHandler({
+					onRetryAttempt: options.onRetryAttempt,
+					ddoneapiBaseUrl: options.ddoneapiBaseUrl,
+					ddoneapiApiKey: options.ddoneapiApiKey,
+					ddoneapiHeaders: options.ddoneapiHeaders,
+					ddoneapiModelId: mode === "plan" ? options.planModeDdoneapiModelId : options.actModeDdoneapiModelId,
+					ddoneapiModelInfo: mode === "plan" ? options.planModeDdoneapiModelInfo : options.actModeDdoneapiModelInfo,
+				})
 		default:
 			return new AnthropicHandler({
 				onRetryAttempt: options.onRetryAttempt,

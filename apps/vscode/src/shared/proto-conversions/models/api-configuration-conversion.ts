@@ -320,6 +320,8 @@ function convertApiProviderToProto(provider: string | undefined): ProtoApiProvid
 			return ProtoApiProvider.OCA
 		case "aihubmix":
 			return ProtoApiProvider.AIHUBMIX
+		case "ddoneapi":
+			return ProtoApiProvider.DDONEAPI
 		case "minimax":
 			return ProtoApiProvider.MINIMAX
 		case "hicap":
@@ -414,6 +416,8 @@ export function convertProtoToApiProvider(provider: ProtoApiProvider): ApiProvid
 			return "oca"
 		case ProtoApiProvider.AIHUBMIX:
 			return "aihubmix"
+		case ProtoApiProvider.DDONEAPI:
+			return "ddoneapi"
 		case ProtoApiProvider.MINIMAX:
 			return "minimax"
 		case ProtoApiProvider.NOUSRESEARCH:
@@ -436,6 +440,7 @@ export function convertApiConfigurationToProto(config: ApiConfiguration): ProtoA
 		liteLlmApiKey: config.liteLlmApiKey,
 		liteLlmUsePromptCache: config.liteLlmUsePromptCache,
 		openAiHeaders: config.openAiHeaders || {},
+		ddoneapiHeaders: config.ddoneapiHeaders || {},
 		anthropicBaseUrl: config.anthropicBaseUrl,
 		openRouterApiKey: config.openRouterApiKey,
 		openRouterProviderSorting: config.openRouterProviderSorting,
@@ -512,6 +517,8 @@ export function convertApiConfigurationToProto(config: ApiConfiguration): ProtoA
 		aihubmixApiKey: config.aihubmixApiKey,
 		aihubmixBaseUrl: config.aihubmixBaseUrl,
 		aihubmixAppCode: config.aihubmixAppCode,
+		ddoneapiApiKey: config.ddoneapiApiKey,
+		ddoneapiBaseUrl: config.ddoneapiBaseUrl,
 		hicapApiKey: config.hicapApiKey,
 		hicapModelId: config.hicapModelId,
 
@@ -553,6 +560,8 @@ export function convertApiConfigurationToProto(config: ApiConfiguration): ProtoA
 		planModeOcaReasoningEffort: config.planModeOcaReasoningEffort,
 		planModeAihubmixModelId: config.planModeAihubmixModelId,
 		planModeAihubmixModelInfo: convertOpenAiCompatibleModelInfoToProto(config.planModeAihubmixModelInfo),
+		planModeDdoneapiModelId: config.planModeDdoneapiModelId,
+		planModeDdoneapiModelInfo: convertModelInfoToProtoOpenRouter(config.planModeDdoneapiModelInfo),
 		planModeHicapModelId: config.planModeHicapModelId,
 		planModeHicapModelInfo: convertModelInfoToProtoOpenRouter(config.planModeHicapModelInfo),
 		planModeNousResearchModelId: config.planModeNousResearchModelId,
@@ -597,6 +606,8 @@ export function convertApiConfigurationToProto(config: ApiConfiguration): ProtoA
 		actModeOcaReasoningEffort: config.actModeOcaReasoningEffort,
 		actModeAihubmixModelId: config.actModeAihubmixModelId,
 		actModeAihubmixModelInfo: convertOpenAiCompatibleModelInfoToProto(config.actModeAihubmixModelInfo),
+		actModeDdoneapiModelId: config.actModeDdoneapiModelId,
+		actModeDdoneapiModelInfo: convertModelInfoToProtoOpenRouter(config.actModeDdoneapiModelInfo),
 		actModeHicapModelId: config.actModeHicapModelId,
 		actModeHicapModelInfo: convertModelInfoToProtoOpenRouter(config.actModeHicapModelInfo),
 		actModeNousResearchModelId: config.actModeNousResearchModelId,
@@ -616,6 +627,7 @@ export function convertProtoToApiConfiguration(protoConfig: ProtoApiConfiguratio
 		liteLlmApiKey: protoConfig.liteLlmApiKey,
 		liteLlmUsePromptCache: protoConfig.liteLlmUsePromptCache,
 		openAiHeaders: Object.keys(protoConfig.openAiHeaders || {}).length > 0 ? protoConfig.openAiHeaders : undefined,
+		ddoneapiHeaders: Object.keys(protoConfig.ddoneapiHeaders || {}).length > 0 ? protoConfig.ddoneapiHeaders : undefined,
 		anthropicBaseUrl: protoConfig.anthropicBaseUrl,
 		openRouterApiKey: protoConfig.openRouterApiKey,
 		openRouterProviderSorting: protoConfig.openRouterProviderSorting,
@@ -688,6 +700,8 @@ export function convertProtoToApiConfiguration(protoConfig: ProtoApiConfiguratio
 		aihubmixApiKey: protoConfig.aihubmixApiKey,
 		aihubmixBaseUrl: protoConfig.aihubmixBaseUrl,
 		aihubmixAppCode: protoConfig.aihubmixAppCode,
+		ddoneapiApiKey: protoConfig.ddoneapiApiKey,
+		ddoneapiBaseUrl: protoConfig.ddoneapiBaseUrl,
 		minimaxApiKey: protoConfig.minimaxApiKey,
 		minimaxApiLine: protoConfig.minimaxApiLine,
 		hicapApiKey: protoConfig.hicapApiKey,
@@ -736,6 +750,8 @@ export function convertProtoToApiConfiguration(protoConfig: ProtoApiConfiguratio
 		planModeOcaReasoningEffort: protoConfig.planModeOcaReasoningEffort,
 		planModeAihubmixModelId: protoConfig.planModeAihubmixModelId,
 		planModeAihubmixModelInfo: convertProtoToOpenAiCompatibleModelInfo(protoConfig.planModeAihubmixModelInfo),
+		planModeDdoneapiModelId: protoConfig.planModeDdoneapiModelId,
+		planModeDdoneapiModelInfo: convertProtoToModelInfo(protoConfig.planModeDdoneapiModelInfo),
 		planModeHicapModelId: protoConfig.planModeHicapModelId,
 		planModeHicapModelInfo: convertProtoToModelInfo(protoConfig.planModeHicapModelInfo),
 		planModeNousResearchModelId: protoConfig.planModeNousResearchModelId,
@@ -781,6 +797,8 @@ export function convertProtoToApiConfiguration(protoConfig: ProtoApiConfiguratio
 		actModeOcaReasoningEffort: protoConfig.actModeOcaReasoningEffort,
 		actModeAihubmixModelId: protoConfig.actModeAihubmixModelId,
 		actModeAihubmixModelInfo: convertProtoToOpenAiCompatibleModelInfo(protoConfig.actModeAihubmixModelInfo),
+		actModeDdoneapiModelId: protoConfig.actModeDdoneapiModelId,
+		actModeDdoneapiModelInfo: convertProtoToModelInfo(protoConfig.actModeDdoneapiModelInfo),
 		actModeHicapModelId: protoConfig.actModeHicapModelId,
 		actModeHicapModelInfo: convertProtoToModelInfo(protoConfig.actModeHicapModelInfo),
 		actModeNousResearchModelId: protoConfig.actModeNousResearchModelId,

@@ -7,6 +7,7 @@ import { setWelcomeViewCompleted } from "@/core/controller/state/setWelcomeViewC
 import { HostProvider } from "@/hosts/host-provider"
 import { telemetryService } from "@/services/telemetry"
 import { Logger } from "@/shared/services/Logger"
+import { CLINE_MINE_ACCOUNT_ID_SECRET_KEY } from "@/shared/storage/state-keys"
 import { openExternal } from "@/utils/env"
 import { BannerService } from "../banner/BannerService"
 import { AuthInvalidTokenError, AuthNetworkError } from "../error/ClineError"
@@ -428,6 +429,6 @@ export class AuthService {
 
 	private destroyTokens() {
 		this._controller.stateManager.setSecret("clineAccountId", undefined)
-		this._controller.stateManager.setSecret("cline:clineAccountId", undefined)
+		this._controller.stateManager.setSecret(CLINE_MINE_ACCOUNT_ID_SECRET_KEY, undefined)
 	}
 }

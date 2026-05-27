@@ -101,6 +101,7 @@ const API_HANDLER_SETTINGS_FIELDS = {
 	liteLlmBaseUrl: { default: undefined as string | undefined },
 	liteLlmUsePromptCache: { default: undefined as boolean | undefined },
 	openAiHeaders: { default: {} as Record<string, string> },
+		ddoneapiHeaders: { default: {} as Record<string, string> },
 	anthropicBaseUrl: { default: undefined as string | undefined },
 	openRouterProviderSorting: { default: undefined as string | undefined },
 	awsRegion: { default: undefined as string | undefined },
@@ -141,6 +142,7 @@ const API_HANDLER_SETTINGS_FIELDS = {
 	ocaMode: { default: "internal" as string },
 	aihubmixBaseUrl: { default: undefined as string | undefined },
 	aihubmixAppCode: { default: undefined as string | undefined },
+		ddoneapiBaseUrl: { default: undefined as string | undefined },
 	enableParallelToolCalling: { default: true as boolean },
 
 	// Plan mode configurations
@@ -181,6 +183,8 @@ const API_HANDLER_SETTINGS_FIELDS = {
 	planModeOcaReasoningEffort: { default: undefined as string | undefined },
 	planModeAihubmixModelId: { default: undefined as string | undefined },
 	planModeAihubmixModelInfo: { default: undefined as OpenAiCompatibleModelInfo | undefined },
+		planModeDdoneapiModelId: { default: undefined as string | undefined },
+		planModeDdoneapiModelInfo: { default: undefined as ModelInfo | undefined },
 	planModeHicapModelId: { default: undefined as string | undefined },
 	planModeHicapModelInfo: { default: undefined as ModelInfo | undefined },
 	planModeNousResearchModelId: { default: undefined as string | undefined },
@@ -225,6 +229,8 @@ const API_HANDLER_SETTINGS_FIELDS = {
 	actModeOcaReasoningEffort: { default: undefined as string | undefined },
 	actModeAihubmixModelId: { default: undefined as string | undefined },
 	actModeAihubmixModelInfo: { default: undefined as OpenAiCompatibleModelInfo | undefined },
+		actModeDdoneapiModelId: { default: undefined as string | undefined },
+		actModeDdoneapiModelInfo: { default: undefined as ModelInfo | undefined },
 	actModeHicapModelId: { default: undefined as string | undefined },
 	actModeHicapModelInfo: { default: undefined as ModelInfo | undefined },
 	actModeNousResearchModelId: { default: undefined as string | undefined },
@@ -301,12 +307,14 @@ const GLOBAL_STATE_AND_SETTINGS_FIELDS = { ...GLOBAL_STATE_FIELDS, ...SETTINGS_F
 // SECRET KEYS AND LOCAL STATE - Static definitions
 // ============================================================================
 
+export const CLINE_MINE_ACCOUNT_ID_SECRET_KEY = "clineMine:clineAccountId"
+
 // Secret keys used in Api Configuration
 const SECRETS_KEYS = [
 	"apiKey",
 	"clineApiKey",
 	"clineAccountId", // Cline Account ID for Firebase
-	"cline:clineAccountId",
+	CLINE_MINE_ACCOUNT_ID_SECRET_KEY,
 	"openRouterApiKey",
 	"awsAccessKey",
 	"awsSecretKey",
@@ -343,6 +351,7 @@ const SECRETS_KEYS = [
 	"minimaxApiKey",
 	"hicapApiKey",
 	"aihubmixApiKey",
+		"ddoneapiApiKey",
 	"nousResearchApiKey",
 	"remoteLiteLlmApiKey",
 	"ocaApiKey",

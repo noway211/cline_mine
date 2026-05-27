@@ -2,7 +2,7 @@ import { TooltipContent, TooltipTrigger } from "@radix-ui/react-tooltip"
 import { azureOpenAiDefaultApiVersion, openAiModelInfoSaneDefaults } from "@shared/api"
 import { OpenAiModelsRequest } from "@shared/proto/cline/models"
 import { Mode } from "@shared/storage/types"
-import { VSCodeButton, VSCodeCheckbox } from "@vscode/webview-ui-toolkit/react"
+import { VSCodeCheckbox } from "@vscode/webview-ui-toolkit/react"
 import { useCallback, useEffect, useRef, useState } from "react"
 import { Tooltip } from "@/components/ui/tooltip"
 import { useExtensionState } from "@/context/ExtensionStateContext"
@@ -10,6 +10,7 @@ import { ModelsServiceClient } from "@/services/grpc-client"
 import { getAsVar, VSC_DESCRIPTION_FOREGROUND } from "@/utils/vscStyles"
 import { ApiKeyField } from "../common/ApiKeyField"
 import { BaseUrlField } from "../common/BaseUrlField"
+import { CustomHeadersField } from "../common/CustomHeadersField"
 import { DebouncedTextField } from "../common/DebouncedTextField"
 import { ModelInfoView } from "../common/ModelInfoView"
 import ReasoningEffortSelector from "../ReasoningEffortSelector"
@@ -120,85 +121,12 @@ export const OpenAICompatibleProvider = ({ showModelOptions, isPopup, currentMod
 				<span style={{ fontWeight: 500 }}>Model ID</span>
 			</DebouncedTextField>
 
-			{/* OpenAI Compatible Custom Headers */}
-			{(() => {
-				const headerEntries = Object.entries(apiConfiguration?.openAiHeaders ?? {})
-
-				return (
-					<div style={{ marginBottom: 10 }}>
-						<div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
-							<Tooltip>
-								<TooltipTrigger>
-									<div className="flex items-center gap-2">
-										<span style={{ fontWeight: 500 }}>Custom Headers</span>
-										{remoteConfigSettings?.openAiHeaders !== undefined && (
-											<i className="codicon codicon-lock text-description text-sm" />
-										)}
-									</div>
-								</TooltipTrigger>
-								<TooltipContent hidden={remoteConfigSettings?.openAiHeaders === undefined}>
-									This setting is managed by your organization's remote configuration
-								</TooltipContent>
-							</Tooltip>
-							<VSCodeButton
-								disabled={remoteConfigSettings?.openAiHeaders !== undefined}
-								onClick={() => {
-									const currentHeaders = { ...(apiConfiguration?.openAiHeaders || {}) }
-									const headerCount = Object.keys(currentHeaders).length
-									const newKey = `header${headerCount + 1}`
-									currentHeaders[newKey] = ""
-									handleFieldChange("openAiHeaders", currentHeaders)
-								}}>
-								Add Header
-							</VSCodeButton>
-						</div>
-
-						<div>
-							{headerEntries.map(([key, value], index) => (
-								<div key={index} style={{ display: "flex", gap: 5, marginTop: 5 }}>
-									<DebouncedTextField
-										disabled={remoteConfigSettings?.openAiHeaders !== undefined}
-										initialValue={key}
-										onChange={(newValue) => {
-											const currentHeaders = apiConfiguration?.openAiHeaders ?? {}
-											if (newValue && newValue !== key) {
-												const { [key]: _, ...rest } = currentHeaders
-												handleFieldChange("openAiHeaders", {
-													...rest,
-													[newValue]: value,
-												})
-											}
-										}}
-										placeholder="Header name"
-										style={{ width: "40%" }}
-									/>
-									<DebouncedTextField
-										disabled={remoteConfigSettings?.openAiHeaders !== undefined}
-										initialValue={value}
-										onChange={(newValue) => {
-											handleFieldChange("openAiHeaders", {
-												...(apiConfiguration?.openAiHeaders ?? {}),
-												[key]: newValue,
-											})
-										}}
-										placeholder="Header value"
-										style={{ width: "40%" }}
-									/>
-									<VSCodeButton
-										appearance="secondary"
-										disabled={remoteConfigSettings?.openAiHeaders !== undefined}
-										onClick={() => {
-											const { [key]: _, ...rest } = apiConfiguration?.openAiHeaders ?? {}
-											handleFieldChange("openAiHeaders", rest)
-										}}>
-										Remove
-									</VSCodeButton>
-								</div>
-							))}
-						</div>
-					</div>
-				)
-			})()}
+			<CustomHeadersField
+				disabled={remoteConfigSettings?.openAiHeaders !== undefined}
+				headers={apiConfiguration?.openAiHeaders}
+				lockTooltip="This setting is managed by your organization's remote configuration"
+				onChange={(headers) => handleFieldChange("openAiHeaders", headers)}
+			/>
 
 			{remoteConfigSettings?.azureApiVersion !== undefined ? (
 				<Tooltip>
