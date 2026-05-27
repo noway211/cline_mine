@@ -1,16 +1,77 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg width="92px" height="96px" viewBox="0 0 92 96" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
-    <title>Group Copy 2</title>
-    <g id="Page-1" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
-        <g id="icon-copy" transform="translate(-34, -40)" fill="#24292F">
-            <g id="Group-Copy-2" transform="translate(34, 40.5)">
-                <g id="Group-3-Copy-4" transform="translate(0, 0)">
-                    <path d="M65.4492701,16.3 C76.3374701,16.3 85.1635558,25.16479 85.1635558,36.1 L85.1635558,42.7 L90.9027661,54.1647464 C91.4694141,55.2966923 91.4668177,56.6300535 90.8957658,57.7597839 L85.1635558,69.1 L85.1635558,75.7 C85.1635558,86.63554 76.3374701,95.5 65.4492701,95.5 L26.0206986,95.5 C15.1328272,95.5 6.30641291,86.63554 6.30641291,75.7 L6.30641291,69.1 L0.448507752,57.7954874 C-0.14693501,56.6464093 -0.149634367,55.2802504 0.441262896,54.1288283 L6.30641291,42.7 L6.30641291,36.1 C6.30641291,25.16479 15.1328272,16.3 26.0206986,16.3 L65.4492701,16.3 Z M62.9301895,22 L29.189529,22 C19.8723267,22 12.3191987,29.5552188 12.3191987,38.875 L12.3191987,44.5 L7.44288578,53.9634655 C6.84794449,55.1180686 6.85066096,56.4896598 7.45017099,57.6418974 L12.3191987,67 L12.3191987,72.625 C12.3191987,81.9450625 19.8723267,89.5 29.189529,89.5 L62.9301895,89.5 C72.2476729,89.5 79.8005198,81.9450625 79.8005198,72.625 L79.8005198,67 L84.5682187,57.6061395 C85.1432011,56.473244 85.1458141,55.1345713 84.5752587,53.9994398 L79.8005198,44.5 L79.8005198,38.875 C79.8005198,29.5552188 72.2476729,22 62.9301895,22 Z" id="Combined-Shape" fill-rule="nonzero"></path>
-                    <circle id="Oval" cx="45.7349843" cy="11" r="11"></circle>
-                </g>
-                <rect id="Rectangle-Copy" stroke="#24292F" stroke-width="8" x="31" y="44.5" width="5" height="22" rx="2.5"></rect>
-                <rect id="Rectangle-Copy-2" stroke="#24292F" stroke-width="8" x="55" y="44.5" width="5" height="22" rx="2.5"></rect>
-            </g>
-        </g>
-    </g>
+<svg width="92px" height="96px" viewBox="0 0 92 96" version="1.1" xmlns="http://www.w3.org/2000/svg">
+  <title>dodo icon</title>
+  <defs>
+    <!-- 身体渐变：粉红→橙→黄 -->
+    <linearGradient id="bodyGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%"   stop-color="#FF5FA3"/>
+      <stop offset="50%"  stop-color="#FF8C42"/>
+      <stop offset="100%" stop-color="#FFD23F"/>
+    </linearGradient>
+    <!-- 触角渐变 -->
+    <linearGradient id="antennaGrad" x1="0%" y1="100%" x2="0%" y2="0%">
+      <stop offset="0%"   stop-color="#FF8C42"/>
+      <stop offset="100%" stop-color="#FFD23F"/>
+    </linearGradient>
+    <!-- 发光滤镜 -->
+    <filter id="glow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="1.5" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- ── 触角左 ── -->
+  <path d="M32,14 Q26,6 22,1 Q20,-1 22,0 Q24,1 27,7 Q30,12 34,16 Z"
+        fill="url(#antennaGrad)" stroke="#E06020" stroke-width="0.5"/>
+  <!-- ── 触角右 ── -->
+  <path d="M60,14 Q66,6 70,1 Q72,-1 70,0 Q68,1 65,7 Q62,12 58,16 Z"
+        fill="url(#antennaGrad)" stroke="#E06020" stroke-width="0.5"/>
+
+  <!-- ── 身体主轮廓（圆润） ── -->
+  <path d="M46,8
+           C28,8 10,18 8,36
+           L4,44 C2,48 2,50 4,54
+           L8,62 C8,80 28,90 46,90
+           C64,90 84,80 84,62
+           L88,54 C90,50 90,48 88,44
+           L84,36 C82,18 64,8 46,8 Z"
+        fill="url(#bodyGrad)" stroke="#D94080" stroke-width="1.2"
+        filter="url(#glow)"/>
+
+  <!-- ── 内框装饰线 ── -->
+  <path d="M46,14
+           C31,14 16,22 14,38
+           L14,62 C16,76 31,84 46,84
+           C61,84 76,76 78,62
+           L78,38 C76,22 61,14 46,14 Z"
+        fill="none" stroke="#FF9ACC" stroke-width="1" opacity="0.5"/>
+
+  <!-- ── 左眼白 ── -->
+  <ellipse cx="32" cy="52" rx="9" ry="11"
+           fill="white" stroke="#D94080" stroke-width="0.8"/>
+  <!-- ── 左瞳孔 ── -->
+  <ellipse cx="32" cy="53" rx="5" ry="6" fill="#2D1B69"/>
+  <!-- ── 左高光 ── -->
+  <circle cx="29.5" cy="50" r="2" fill="white" opacity="0.9"/>
+
+  <!-- ── 右眼白 ── -->
+  <ellipse cx="60" cy="52" rx="9" ry="11"
+           fill="white" stroke="#D94080" stroke-width="0.8"/>
+  <!-- ── 右瞳孔 ── -->
+  <ellipse cx="60" cy="53" rx="5" ry="6" fill="#2D1B69"/>
+  <!-- ── 右高光 ── -->
+  <circle cx="57.5" cy="50" r="2" fill="white" opacity="0.9"/>
+
+  <!-- ── 笑容 ── -->
+  <path d="M34,68 Q46,78 58,68"
+        fill="none" stroke="#FF2D6B" stroke-width="2.5"
+        stroke-linecap="round"/>
+
+  <!-- ── 腮红左 ── -->
+  <ellipse cx="22" cy="60" rx="5" ry="3" fill="#FF9ACC" opacity="0.45"/>
+  <!-- ── 腮红右 ── -->
+  <ellipse cx="70" cy="60" rx="5" ry="3" fill="#FF9ACC" opacity="0.45"/>
 </svg>

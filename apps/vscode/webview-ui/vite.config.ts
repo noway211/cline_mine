@@ -1,5 +1,6 @@
 /// <reference types="vitest/config" />
 
+import { existsSync } from "node:fs"
 import { writeFileSync } from "node:fs"
 import tailwindcss from "@tailwindcss/vite"
 import react from "@vitejs/plugin-react-swc"
@@ -28,6 +29,18 @@ const writePortToFile = (): Plugin => {
 
 const isDevBuild = process.argv.includes("--dev-build")
 
+const resolveSharedProtoImport = (): Plugin => ({
+	name: "resolve-shared-proto-import",
+	resolveId(source) {
+		if (source.startsWith("@shared/proto/") && !source.endsWith(".ts")) {
+			const resolved = resolve(__dirname, "../src/shared", `${source.slice("@shared/".length)}.ts`)
+			if (existsSync(resolved)) {
+				return resolved
+			}
+		}
+	},
+})
+
 // Valid platforms, these should the keys in platform-configs.json
 const VALID_PLATFORMS = ["vscode", "standalone"]
 const platform = process.env.PLATFORM || "vscode" // Default to vscode
@@ -42,7 +55,7 @@ export default defineConfig({
 	optimizeDeps: {
 		force: true, // Forces re-optimization
 	},
-	plugins: [react(), tailwindcss(), writePortToFile()],
+	plugins: [resolveSharedProtoImport(), react(), tailwindcss(), writePortToFile()],
 	test: {
 		environment: "jsdom",
 		globals: true,
