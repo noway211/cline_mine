@@ -21,6 +21,15 @@ interface DdoneapiHandlerOptions extends CommonApiHandlerOptions {
 	ddoneapiModelInfo?: ModelInfo
 }
 
+const getDdoneapiHeaders = (headers: Record<string, string> | undefined): Record<string, string> => {
+	if (headers?.comate_custom_header !== undefined) {
+		return headers
+	}
+	return {
+		comate_custom_header: JSON.stringify(headers ?? {}),
+	}
+}
+
 export class DdoneapiHandler implements ApiHandler {
 	private options: DdoneapiHandlerOptions
 	private client: Anthropic | undefined
@@ -40,7 +49,7 @@ export class DdoneapiHandler implements ApiHandler {
 					baseURL: this.options.ddoneapiBaseUrl || "https://oneapi-comate.baidu-int.com",
 					defaultHeaders: {
 						...buildExternalBasicHeaders(),
-						...(this.options.ddoneapiHeaders ?? {}),
+						...getDdoneapiHeaders(this.options.ddoneapiHeaders),
 					},
 					fetch,
 				})
