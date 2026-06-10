@@ -1,17 +1,17 @@
+import { ClineEnv, Environment } from "@/config";
+import { getFeatureFlagsService } from "@/services/feature-flags";
+import { CLINE_RECOMMENDED_MODELS_FALLBACK } from "@/shared/cline/recommended-models";
+import { Logger } from "@/shared/services/Logger";
+import { FeatureFlag } from "@/shared/services/feature-flags/feature-flags";
 import * as disk from "@core/storage/disk";
 import axios from "axios";
 import { expect } from "chai";
 import fs from "fs/promises";
 import { afterEach, beforeEach, describe, it } from "mocha";
 import sinon from "sinon";
-import { ClineEnv, Environment } from "@/config";
-import { getFeatureFlagsService } from "@/services/feature-flags";
-import { CLINE_RECOMMENDED_MODELS_FALLBACK } from "@/shared/cline/recommended-models";
-import { FeatureFlag } from "@/shared/services/feature-flags/feature-flags";
-import { Logger } from "@/shared/services/Logger";
 import {
-	refreshClineRecommendedModels,
-	resetClineRecommendedModelsCacheForTests,
+    refreshClineRecommendedModels,
+    resetClineRecommendedModelsCacheForTests,
 } from "../refreshClineRecommendedModels";
 
 describe("refreshClineRecommendedModels", () => {
