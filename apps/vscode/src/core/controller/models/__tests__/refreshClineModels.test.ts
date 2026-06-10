@@ -80,9 +80,11 @@ describe("refreshClineModels", () => {
 	});
 
 	it("adds Claude Fable 5 context variants to the Cline model list", async () => {
-		sandbox.stub(getFeatureFlagsService(), "getBooleanFlagEnabled").callsFake((flag) => {
-			return flag === FeatureFlag.EXTENSION_CLINE_MODELS_ENDPOINT;
-		});
+		sandbox
+			.stub(getFeatureFlagsService(), "getBooleanFlagEnabled")
+			.callsFake((flag) => {
+				return flag === FeatureFlag.EXTENSION_CLINE_MODELS_ENDPOINT;
+			});
 		sandbox.stub(ClineEnv, "config").returns({
 			environment: Environment.production,
 			appBaseUrl: "https://app.cline-mock.bot",

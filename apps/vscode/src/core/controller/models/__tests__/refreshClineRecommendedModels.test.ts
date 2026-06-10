@@ -10,8 +10,8 @@ import fs from "fs/promises";
 import { afterEach, beforeEach, describe, it } from "mocha";
 import sinon from "sinon";
 import {
-    refreshClineRecommendedModels,
-    resetClineRecommendedModelsCacheForTests,
+	refreshClineRecommendedModels,
+	resetClineRecommendedModelsCacheForTests,
 } from "../refreshClineRecommendedModels";
 
 describe("refreshClineRecommendedModels", () => {

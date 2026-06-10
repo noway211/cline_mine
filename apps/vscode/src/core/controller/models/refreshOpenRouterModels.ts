@@ -369,10 +369,10 @@ async function fetchAndCacheModels(
 					}
 				}
 				if (rawModel.id === "anthropic/claude-fable-5") {
-					const claudeFable1mModelInfo = cloneDeep(modelInfo)
-					claudeFable1mModelInfo.contextWindow = 1_000_000
-					claudeFable1mModelInfo.tiers = CLAUDE_FABLE_1M_TIERS
-					models[openRouterClaudeFable51mModelId] = claudeFable1mModelInfo
+					const claudeFable1mModelInfo = cloneDeep(modelInfo);
+					claudeFable1mModelInfo.contextWindow = 1_000_000;
+					claudeFable1mModelInfo.tiers = CLAUDE_FABLE_1M_TIERS;
+					models[openRouterClaudeFable51mModelId] = claudeFable1mModelInfo;
 				}
 			}
 			// Save models and cache them in memory
